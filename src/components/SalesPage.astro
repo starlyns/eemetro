@@ -83,6 +83,10 @@ const description = t.meta.description;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Mark JS as active before paint so scroll-reveal animations only hide
+         content when JavaScript can reveal it. No-JS visitors and crawlers that
+         don't run JS get the fully visible page. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={pageUrl} />
@@ -1165,18 +1169,21 @@ const description = t.meta.description;
          ============================================================ */
 
       /* Scroll-reveal — directional + staggered */
-      .reveal {
+      /* Content is visible by default so no-JS visitors and crawlers that don't
+         run JavaScript always see it. The hidden-then-animate state is scoped to
+         html.js, which the inline head script sets only when JS is active. */
+      html.js .reveal {
         opacity: 0; transform: translateY(34px);
         transition: opacity 0.7s cubic-bezier(.22,.61,.36,1),
                     transform 0.7s cubic-bezier(.22,.61,.36,1);
         transition-delay: var(--reveal-delay, 0ms);
         will-change: opacity, transform;
       }
-      .reveal.r-left  { transform: translateX(-46px); }
-      .reveal.r-right { transform: translateX(46px); }
-      .reveal.r-scale { transform: scale(.9); }
-      .reveal.r-blur  { filter: blur(10px); }
-      .reveal.in-view { opacity: 1; transform: none; filter: none; }
+      html.js .reveal.r-left  { transform: translateX(-46px); }
+      html.js .reveal.r-right { transform: translateX(46px); }
+      html.js .reveal.r-scale { transform: scale(.9); }
+      html.js .reveal.r-blur  { filter: blur(10px); }
+      html.js .reveal.in-view { opacity: 1; transform: none; filter: none; }
 
       /* Scroll progress bar */
       .scroll-progress {
@@ -1322,7 +1329,7 @@ const description = t.meta.description;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+        html.js .reveal, .reveal { opacity: 1; transform: none; filter: none; transition: none; }
         .hero-aurora .blob, .hero-grid, .pipe-flow, .float-soft, .price-swap { animation: none; }
         .scroll-progress { display: none; }
         .tilt, .btn::before, [data-parallax] { transition: none; transform: none; }

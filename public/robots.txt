@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai.eemetro.com/sitemap.xml
+Sitemap: https://eemetro.com/sitemap.xml
